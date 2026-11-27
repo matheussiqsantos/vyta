@@ -5,7 +5,7 @@ public enum StatusConsulta {
     
     public boolean podeMudarPara(StatusConsulta novo) {
         return switch(this) {
-            case AGENDADA -> novo == CONFIRMADA || novo == CANCELADA;
+            case AGENDADA -> novo == CONFIRMADA || novo == REALIZADA || novo == CANCELADA;
             case CONFIRMADA -> novo == REALIZADA || novo == CANCELADA;
             case REALIZADA, CANCELADA -> false;
         };

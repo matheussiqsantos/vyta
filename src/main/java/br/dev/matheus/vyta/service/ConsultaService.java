@@ -101,19 +101,6 @@ public class ConsultaService {
                     "Não é possível mudar a consulta de " + c.getStatusConsulta() + " para " + novo);
         }
 
-        boolean jaOcorreu = !LocalDateTime.of(c.getDataConsulta(), c.getHorario())
-                .isAfter(LocalDateTime.now(ZONA));
-
-        if (novo == StatusConsulta.CONFIRMADA && jaOcorreu) {
-            throw new RegraNegocioException("Não é possível confirmar uma consulta que já passou");
-        }
-        if (novo == StatusConsulta.REALIZADA && !jaOcorreu) {
-            throw new RegraNegocioException("A consulta ainda não ocorreu, não pode ser marcada como realizada");
-        }
-        if (novo == StatusConsulta.CANCELADA && jaOcorreu) {
-            throw new RegraNegocioException("Não é possível cancelar uma consulta que já passou");
-        }
-
         c.setStatusConsulta(novo);
         return ConsultaResponse.de(c);
     }
